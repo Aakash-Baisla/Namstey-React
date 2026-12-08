@@ -6,37 +6,42 @@ class UserClass extends React.Component{
         super(props)
 
         this.state = {
-            count: 0,
-            count2: 1
+            userInfo: {
+                name : "Unknown",
+                Location: "Space",
+                avatar_url : "http://dummyphoto.com"
+            }
         }
-
+        
         
 
         // console.log("Child Constructor")
     }
-    componentDidMount(){
+   async componentDidMount(){
             // console.log("Child Component Mounted")
+            // const data = await fetch("https://api.github.com/users/Aakash-Baisla")
+            // const json = await data.json()
+            // // console.log(json)
+
+            // this.setState({
+            //     userInfo :  json
+            // })
+            // console.log(json)
+
+
         }
      /** Initially we had no functional component, no hooks, so let see how we do  */
     render(){
         console.log("Child Render")
         /** we can destructure also */
-        const {name} = this.props
-        const {count, count2} = this.state
+        
+        const {name, created_at,avatar_url} = this.state.userInfo
+
         return(
         <div className="user-card">
-            <h3>Count: {count}</h3>
-            <h3>Count: {count2}</h3>
-            <button onClick={()=>{
-                // NEVER EVER UPDATE STATE VARIABLE DIRECTLY
-                this.setState({ /** this is used to setState  also react will re rendering the component*/
-                    count: this.state.count+ 1,
-                    /** if we have to update the count 2 also */
-                    count2 : this.state.count2 +1
-                })
-            }}>UPDATE</button>
+            <img className="user-photo" src={avatar_url} alt="im"  />
             <h2>Name:{name}  </h2>
-            <h3>Location : Ghaziabad</h3>
+            <h3>created_at : {created_at}</h3>
             <h4>Contact : baislaakash5027@gmail.com</h4>
         </div>
         )
