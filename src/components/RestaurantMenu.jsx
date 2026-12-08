@@ -1,33 +1,34 @@
-import { useEffect, useState } from "react";
+
 import { useParams, useLocation } from "react-router-dom";
-import menuData from "../utils/menuData.json";
+import useRestaurantMenu from "../utils/useRestaurantMenu";
 
 const RestaurantMenu = () => {
-  const [resInfo, setResInfo] = useState(null);
+  // const [resInfo, setResInfo] = useState(null);
   const { resId } = useParams();
   const location = useLocation();
 
   const passedRes = location.state?.restaurantData;
 
-  useEffect(() => {
-    if (!resId) return;
-    fetchMenu();
-  }, [resId]);
+  // useEffect(() => {
+  //   if (!resId) return;
+  //   fetchMenu();
+  // }, [resId]);
 
-  const fetchMenu = async () => {
-    try {
-      const res = await fetch(
-        `/dapi/menu/pl?page-type=REGULAR_MENU&complete-menu=true&lat=12.9351929&lng=77.62448069999999&restaurantId=${resId}`
-      );
-      const text = await res.text();
-      const json = text ? JSON.parse(text) : null;
+  // const fetchMenu = async () => {
+  //   try {
+  //     const res = await fetch(
+  //       `/dapi/menu/pl?page-type=REGULAR_MENU&complete-menu=true&lat=12.9351929&lng=77.62448069999999&restaurantId=${resId}`
+  //     );
+  //     const text = await res.text();
+  //     const json = text ? JSON.parse(text) : null;
 
-      setResInfo(json?.data?.cards ? json.data : menuData.data);
-    } catch (error) {
-      setResInfo(menuData.data);
-    }
-  };
+  //     setResInfo(json?.data?.cards ? json.data : menuData.data);
+  //   } catch (error) {
+  //     setResInfo(menuData.data);
+  //   }
+  // };
 
+  const resInfo = useRestaurantMenu(resId)
   const apiInfo =
     resInfo?.cards?.find((c) => c?.card?.card?.info)?.card?.card?.info || {};
 
