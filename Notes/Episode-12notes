@@ -1,0 +1,18 @@
+Let's Build Our Store
+
+react and redux are two different library 
+dont think they are same 
+use redux wisely and only when its required
+
+its used for managing state 
+redux offers easily debugging
+
+
+a predictable state container for js apps
+
+slice/
+dispatch and action 
+reducer it updates the slice of our redux-store 
+selector 
+
+this phenomenal is known as subscribing to the store 
