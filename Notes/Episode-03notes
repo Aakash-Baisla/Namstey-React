@@ -1,0 +1,42 @@
+JSX -  is not HTML inside js
+jsx is differnet , html is differnt , react is different 
+
+JSX - is html like syntax its look like to xml and its closer 
+its a different syntax
+
+import React from "react";
+import ReactDOM from "react-dom/client";
+
+// React.createElement => object => HTMLelemnt(at the time of rendering)
+
+// react Element
+const heading = React.createElement("h1",{id:"heading"},"Namstey react ")
+
+// JSX => Babel transpiles it to React.createElement => JS-object => HTMLelemnt(at the time of rendering)
+
+const jsxheading = <h1>Namstey react using jsx</h1>
+
+const root = ReactDOM.createRoot(document.getElementById("root"))
+const Tittle = ()=> <h1>Checking...</h1>
+// React Component 
+// - Class Based Component -OLD
+// - Functional Component - new
+
+//  Functional Component
+// also known as Component composition
+const FunctionalComponent = () => (
+<div id="container">
+  {123}
+  {Tittle()}
+  <Tittle></Tittle>
+  <Tittle/> 
+  <h1> Namstey React from Functional Component </h1>
+
+</div>
+)
+
+root.render(<FunctionalComponent/>) // converts obj into html elemnnt
+
+
+episode -4
+config driven ui
