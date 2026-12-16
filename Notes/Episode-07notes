@@ -1,0 +1,9 @@
+1. Routing is just swapping UI, not cutting off the backend. Client-side routing changes the URL and swaps React components without reloading the browser, while your backend stays connected in the background.
+
+2. Use <Link>, never <a>, for internal pages. Using React Router's <Link to="/about"> keeps navigation instant; using a standard <a href="/about"> forces a slow, full-page reload.
+
+3. Separate "Navigation" from "Data." React Router handles showing the page immediately, and your components use API calls (fetch / axios) to pull live JSON data from the backend.
+
+4. Static means fixed; Dynamic means live. Static content (like an "About" page) is hardcoded into your app, while dynamic content (like user profiles or products) comes from a database.
+
+5. Default to BrowserRouter. Always use BrowserRouter for clean, professional URLs unless you are deploying to a basic static host that only supports HashRouter (#).
