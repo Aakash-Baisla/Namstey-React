@@ -1,0 +1,11 @@
+^ this is known as caret which is used to upgrade with minor version
+~ this is known as tilde which is used to for major upgrade 
+npm 
+npm init 
+pacakges
+dependencies
+dev dependicies 
+bundler 
+parcel
+package-json
+package-lock-json
