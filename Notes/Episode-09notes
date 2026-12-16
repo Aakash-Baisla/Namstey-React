@@ -1,0 +1,28 @@
+Custom Hooks
+
+Single Responsiblity Principle
+first think about contract 
+- input and outputs
+
+
+if we have big application and large number of components at first we have one bundler file which can make our app slow and difficult to maintain
+so for this we can do one thing for evry list like makemytrips has several items
+- hotels
+-flights
+- busses 
+- holidays 
+
+let suppose each have lots of component in it if we have not chunking process so it can make our app slow like if we are on the page of hotels it will also load all other nav items instantly but what we can do is lazy loading for example if user is on hotels tab load the components of it and if user switch to flights then starting laoding the components by using lazy loading
+
+const Flights = lazy(()=> import("path of the flights component ")) and it will aslo createseperate file for the flights instead of one file
+
+lots of name and terms is used 
+// Chunking
+// Code Splitting
+// Dynamic Bundling
+// lazy loading
+// on demand loading
+// dynamic import 
+
+splitted our ccomponent into many javascript bundles 
+and you can also see in our project im adding grocery section so its is the example of it what i try to undersatnd you earlier check my project 
